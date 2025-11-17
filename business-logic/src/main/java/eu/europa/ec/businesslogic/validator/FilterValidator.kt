@@ -403,7 +403,7 @@ class FilterValidatorImpl(
         group: FilterGroup.MultipleSelectionFilterGroup<*>,
     ): FilterableList {
         return if (group.filters.none { it.selected }) {
-            FilterableList(emptyList())
+            currentList
         } else {
             group.filterableAction.applyFilter(currentList, group)
         }
